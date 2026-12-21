@@ -49,9 +49,24 @@ jobs:
       - name: Package as .deb
         run: |
           mkdir -p debian_package/usr/bin
+          mkdir -p debian_package/usr/share/applications
+          mkdir -p debian_package/usr/share/icons/hicolor/scalable/apps
           mkdir -p debian_package/DEBIAN
           
           cp "dist/$APP_NAME" debian_package/usr/bin/
+          
+          cat <<EOF > "debian_package/usr/share/applications/${APP_NAME}.desktop"
+          [Desktop Entry]
+          Name=$DISPLAY_NAME
+          Exec=/usr/bin/$APP_NAME
+          Icon=$APP_NAME
+          Type=Application
+          Categories=Utility;
+          EOF
+          
+          cat <<EOF > "debian_package/usr/share/icons/hicolor/scalable/apps/${APP_NAME}.svg"
+          <svg width="64" height="64" xmlns="http://w3.org"><rect width="64" height="64" fill="blue"/></svg>
+          EOF
           
           cat <<EOF > debian_package/DEBIAN/control
           Package: $DEB_PKG_NAME
