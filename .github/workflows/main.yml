@@ -5,10 +5,10 @@ on:
     branches: [ "main" ]
 
 env:
-  APP_NAME: "catos"
-  SCRIPT_NAME: "installer.py"
-  DEB_PKG_NAME: "catos"
-  DISPLAY_NAME: "catos" 
+  APP_NAME: "app-template2"
+  SCRIPT_NAME: "main.py"
+  DEB_PKG_NAME: "app-template2"
+  DISPLAY_NAME: "app-template" 
 
 jobs:
   publish:
