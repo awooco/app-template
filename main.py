@@ -1,14 +1,10 @@
-import os
-import sys
-import webview
-
-
-def resource_path(relative_path):
-  if hasattr(sys, '_MEIPASS'):
-    return os.path.join(sys._MEIPASS, relative_path)
-  return os.path.join(os.path.abspath('.'), relative_path)
-
-
-html_path = resource_path('src/index.html')
-webview.create_window('app-template', html_path)
-webview.start()
+from tkinter import *
+from tkinter import ttk
+root = Tk()
+root.title("app-template")
+root.geometry("400x300")
+frm = ttk.Frame(root, padding=10)
+frm.pack()
+ttk.Label(frm, text="app-template!").pack(side="top", pady="0",)
+ttk.Button(frm, text="Quit", command=root.destroy).pack(side="left", pady="0",)
+root.mainloop()
