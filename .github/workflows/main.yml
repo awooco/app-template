@@ -30,7 +30,8 @@ jobs:
       - name: Install Linux and Python Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk wget
+          sudo apt-get install -y python3-pyqt5 python3-pyqt5.qtwebengine python3-pyqt5.qtwebchannel libqt5webkit5-dev wget
+          pip install pywebview[qt]
           pip install --upgrade pip
           pip install pyinstaller
 
