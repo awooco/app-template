@@ -12,8 +12,6 @@ env:
 
 jobs:
   publish:
-    # Pinning to ubuntu-24.04 ensures broad glibc compatibility for your .deb and .AppImage
-    # across older and newer Linux distributions.
     runs-on: ubuntu-24.04
 
     permissions:
@@ -23,27 +21,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.15.3'
-
       - name: Install Linux and Python Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk wget
-          pip install --upgrade pip
-          pip install pyinstaller
+          sudo apt-get install -y python3-tk python3-venv wget libfuse2
+          python3 -m venv venv
+          ./venv/bin/pip install --upgrade pip pyinstaller
 
       - name: Build Executable with PyInstaller
         run: |
-          # --add-data bundles your src directory into the executable
-          # --collect-all webview ensures pywebview's Qt backend and JS bridge files are bundled
-          pyinstaller --noconfirm --onefile --windowed \
-            --add-data "src:src" \
-            --collect-all webview \
+          ./venv/bin/pyinstaller --noconfirm --onefile --windowed \
             --name "$APP_NAME" "$SCRIPT_NAME"
-
           
       - name: Package as .deb
         run: |
@@ -74,14 +62,14 @@ jobs:
           Priority: optional
           Architecture: amd64
           Maintainer: Builder <builder@example.com>
-          Description: A Python application built with PyInstaller.
+          Description: A Python Tkinter application built with PyInstaller.
           EOF
           
           dpkg-deb --build debian_package "${DEB_PKG_NAME}-linux-x86_64.deb"
 
       - name: Package as .AppImage
         run: |
-          wget -O appimagetool "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"
+          wget -O appimagetool "https://github.com"
           chmod +x appimagetool
           
           mkdir -p AppDir/usr/bin
@@ -97,7 +85,7 @@ jobs:
           EOF
           
           cat <<EOF > "AppDir/${APP_NAME}.svg"
-          <svg width="64" height="64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="blue"/></svg>
+          <svg width="64" height="64" xmlns="http://w3.org"><rect width="64" height="64" fill="blue"/></svg>
           EOF
           
           cat <<EOF > AppDir/AppRun
@@ -122,4 +110,3 @@ jobs:
           files: |
             *.deb
             *.AppImage
-
