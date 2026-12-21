@@ -38,8 +38,13 @@ jobs:
 
       - name: Build Executable with PyInstaller
         run: |
+          # --add-data bundles your src directory into the executable
           # --collect-all webview ensures pywebview's Qt backend and JS bridge files are bundled
-          pyinstaller --noconfirm --onefile --windowed --collect-all webview --name "$APP_NAME" "$SCRIPT_NAME"
+          pyinstaller --noconfirm --onefile --windowed \
+            --add-data "src:src" \
+            --collect-all webview \
+            --name "$APP_NAME" "$SCRIPT_NAME"
+
           
       - name: Package as .deb
         run: |
