@@ -51,8 +51,9 @@ jobs:
           Categories=Utility;
           EOF
           
+          SVG_NS="http://w3.org"
           cat <<EOF > "debian_package/usr/share/icons/hicolor/scalable/apps/${APP_NAME}.svg"
-          <svg width="64" height="64" xmlns="http://w3.org"><rect width="64" height="64" fill="blue"/></svg>
+          <svg width="64" height="64" xmlns="${SVG_NS}/2000/svg"><rect width="64" height="64" fill="blue"/></svg>
           EOF
           
           cat <<EOF > debian_package/DEBIAN/control
@@ -72,9 +73,6 @@ jobs:
           BASE_URL="https://github.com"
           wget -O appimagetool "${BASE_URL}/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"
           chmod +x appimagetool
-
-
-
           
           mkdir -p AppDir/usr/bin
           cp "dist/$APP_NAME" AppDir/usr/bin/
@@ -88,11 +86,10 @@ jobs:
           Categories=Utility;
           EOF
           
-          SVG_NS="http://www.w3.org"
-          cat <<EOF > "debian_package/usr/share/icons/hicolor/scalable/apps/${APP_NAME}.svg"
+          SVG_NS="http://w3.org"
+          cat <<EOF > "AppDir/${APP_NAME}.svg"
           <svg width="64" height="64" xmlns="${SVG_NS}/2000/svg"><rect width="64" height="64" fill="blue"/></svg>
           EOF
-
           
           cat <<EOF > AppDir/AppRun
           #!/bin/sh
